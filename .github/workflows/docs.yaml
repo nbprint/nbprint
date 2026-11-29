@@ -60,11 +60,11 @@ jobs:
           uv pip install "yardang[themes]"
         if: github.event_name == 'workflow_dispatch'
 
-      # examples load assets relative to the in-repo package, not site-packages
+      # Notebook kernels start outside the checkout and need its absolute path to load example assets.
       - name: Build example gallery
         run: python docs/gallery.py
         env:
-          PYTHONPATH: .
+          PYTHONPATH: ${{ github.workspace }}
 
       - name: Build documentation
         run: yardang build
