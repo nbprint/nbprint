@@ -75,7 +75,7 @@ develop = [
     "pytest-cov",
     "ruff",
     "twine",
-    "ty",
+    "ty>=0.0.102",
     "uv",
     "wheel",
     "yardang",
@@ -216,11 +216,11 @@ exclude = ["nbprint/tests"]
 # surfaced in editor diagnostics without failing `make check-types`. Tighten
 # back to `error` as the codebase adopts stricter `Annotated`/discriminated
 # typing.
-call-non-callable = "warn"
+not-callable = "warn"
 invalid-argument-type = "warn"
 invalid-assignment = "warn"
 incompatible-method-override = "warn"
-invalid-return-type = "warn"
+invalid-explicit-return = "warn"
 not-subscriptable = "warn"
 missing-attribute = "warn"
 unsupported-operator = "warn"
