@@ -214,7 +214,7 @@ class Configuration(CallableModel, BaseModel):
                 # Union new parameters with existing parameters
                 for k, v in value.model_dump(mode="json", exclude_unset=True, exclude={"type_"}).items() if isinstance(value, Parameters) else value.items():
                     setattr(self.parameters, k, v)
-            self._validate()  # ty: ignore[call-non-callable]
+            self._validate()  # ty: ignore[not-callable]
             return None
         return super().__setattr__(name, value)
 
