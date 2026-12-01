@@ -40,13 +40,13 @@ def run_cli(
     run(path=path, overrides=overrides, cfg=cfg, debug=debug, dry_run=dry_run)
 
 
-@hydra_main(config_path=str(Path(__file__).parent / "config" / "hydra"), config_name="base")
+@hydra_main(config_path=str(Path(__file__).parent / "config" / "hydra"), config_name="nbprint/base")
 def hydra(cfg) -> ResultBase:
     return cfg_run(cfg)
 
 
 def hydra_explain() -> None:
-    cfg_explain_cli(config_path=str(Path(__file__).parent / "config" / "hydra"), config_name="base", hydra_main=hydra)
+    cfg_explain_cli(config_path=str(Path(__file__).parent / "config" / "hydra"), config_name="nbprint/base", hydra_main=hydra)
 
 
 def main() -> None:
