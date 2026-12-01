@@ -3,10 +3,10 @@ from pprint import pprint
 
 from ccflow import FlowOptions, FlowOptionsOverride, ResultBase
 from ccflow.utils.hydra import cfg_explain_cli, cfg_run
-from lerna import main as hydra_main
 from omegaconf import OmegaConf
 from typer import Argument, Option, Typer
 
+from ._config_framework import main as hydra_main
 from .config import Configuration, Executor
 from .config.hydra import load_config
 
@@ -40,13 +40,13 @@ def run_cli(
     run(path=path, overrides=overrides, cfg=cfg, debug=debug, dry_run=dry_run)
 
 
-@hydra_main(config_path=str(Path(__file__).parent / "config" / "hydra"), config_name="nbprint/base")
+@hydra_main(config_path=str(Path(__file__).parent / "config" / "hydra"), config_name="nbprint")
 def hydra(cfg) -> ResultBase:
     return cfg_run(cfg)
 
 
 def hydra_explain() -> None:
-    cfg_explain_cli(config_path=str(Path(__file__).parent / "config" / "hydra"), config_name="nbprint/base", hydra_main=hydra)
+    cfg_explain_cli(config_path=str(Path(__file__).parent / "config" / "hydra"), config_name="nbprint", hydra_main=hydra)
 
 
 def main() -> None:

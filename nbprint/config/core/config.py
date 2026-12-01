@@ -5,8 +5,6 @@ from sys import version_info
 from typing import Optional, Type, Union
 
 from ccflow import CallableModel, Flow
-from lerna import compose, initialize_config_dir
-from lerna.utils import instantiate
 from nbformat import NotebookNode, read as nb_read
 from nbformat.v4 import new_notebook
 from pkn import getSimpleLogger
@@ -14,6 +12,7 @@ from pydantic import Field, PrivateAttr, field_validator, model_validator
 from typing_extensions import Self, override
 
 from nbprint import __version__
+from nbprint._config_framework import compose, initialize_config_dir, instantiate
 from nbprint.config.base import BaseModel, Role, _append_or_extend
 from nbprint.config.block_runtime import NBPRINT_BLOCK_MIME
 from nbprint.config.cell import NBPRINT_MIME
