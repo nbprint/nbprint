@@ -3,9 +3,10 @@ from pathlib import Path
 from typing import Any, List, cast
 
 from ccflow import LazyRegistry
-from lerna import compose, initialize_config_dir
 from omegaconf import OmegaConf, open_dict
 from typing_extensions import Self
+
+from nbprint._config_framework import compose, initialize_config_dir
 
 __all__ = ("load_config",)
 
@@ -43,7 +44,7 @@ def load_config(
     else:
         # Use base
         config_dir = str((Path(__file__).parent).absolute().resolve())
-        config_name = "nbprint/base.yaml"
+        config_name = "nbprint.yaml"
         is_default = True
 
     with initialize_config_dir(config_dir=config_dir):
