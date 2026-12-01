@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fixture: Numeric Headings in the TOC</title>
+    <script>
+      var _nbprint_configuration = {
+        pagedjs: true,
+        debug: false,
+        page: '{"orientation": null, "size": null}',
+      };
+      var _nbprint_notebook_info = new Map();
+      window.FontAwesomeConfig = { searchPseudoElements: true };
+    </script>
+    <script type="module" src="/js/dist/embedded.js"></script>
+    <link rel="stylesheet" href="/js/dist/css/embedded.css" />
+    <link rel="stylesheet" href="/js/dist/css/index.css" />
+    <link rel="stylesheet" href="/js/dist/css/table-of-content.css" />
+    <style>
+      body.jp-Notebook {
+        margin: 0;
+        padding: 0 !important;
+      }
+      @page {
+        margin: 0.5in;
+      }
+      a.anchor-link {
+        display: none;
+      }
+      h1 {
+        break-before: page;
+      }
+    </style>
+  </head>
+  <body
+    class="jp-Notebook"
+    data-jp-theme-light="true"
+    data-jp-theme-name="JupyterLab Light"
+  >
+    <main>
+      <div id="toc"></div>
+      <!-- Headings as nbconvert renders them: the id is the heading text, so a
+           heading that is only a number gets an id that starts with a digit. -->
+      <h1 id="2024">2024<a class="anchor-link" href="#2024">¶</a></h1>
+      <p>First section.</p>
+      <h2 id="1">1<a class="anchor-link" href="#1">¶</a></h2>
+      <p>Numbered subsection.</p>
+      <h2 id="3.5">3.5<a class="anchor-link" href="#3.5">¶</a></h2>
+      <p>Decimal subsection.</p>
+      <h1 id="Outlook">Outlook<a class="anchor-link" href="#Outlook">¶</a></h1>
+      <p>Last section.</p>
+    </main>
+  </body>
+</html>
