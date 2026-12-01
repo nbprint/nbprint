@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>nbprint.cli &#8212; nbprint v0.14.0</title>
+    <title>nbprint.cli &#8212; nbprint v0.14.1</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/fuma.css?v=ca04d621" />
     <link rel="stylesheet" type="text/css" href="../../_static/fuma-code.css?v=a950e949" />
@@ -15,7 +15,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/fonts/fuma-fonts.css?v=c2892c73" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/custom.css?v=88c24c6a" />
-    <script src="../../_static/documentation_options.js?v=9e420a66"></script>
+    <script src="../../_static/documentation_options.js?v=3a3a8e7f"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -453,7 +453,7 @@ window.runMermaid = runMermaid;</script>
   <div class="fd-subnav-inner">
     <button type="button" class="fd-icon-button fd-sidebar-toggle" aria-controls="fd-sidebar" aria-expanded="false" aria-label="Toggle navigation" title="Toggle navigation">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fd-icon "><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
-    </button><a class="fd-brand" href="../../index.html"><span class="fd-brand-name">nbprint v0.14.0</span>
+    </button><a class="fd-brand" href="../../index.html"><span class="fd-brand-name">nbprint v0.14.1</span>
 </a>
 
     <div class="fd-nav-actions">
@@ -468,7 +468,7 @@ window.runMermaid = runMermaid;</script>
 
 <aside id="fd-sidebar" aria-label="Documentation">
   <div class="fd-sidebar-header">
-    <div class="fd-sidebar-brand-row"><a class="fd-brand" href="../../index.html"><span class="fd-brand-name">nbprint v0.14.0</span>
+    <div class="fd-sidebar-brand-row"><a class="fd-brand" href="../../index.html"><span class="fd-brand-name">nbprint v0.14.1</span>
 </a>
       <button type="button" class="fd-icon-button fd-sidebar-collapse" aria-label="Collapse sidebar" title="Collapse sidebar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fd-icon "><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
     </div>
@@ -709,10 +709,10 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">ccflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlowOptions</span><span class="p">,</span> <span class="n">FlowOptionsOverride</span><span class="p">,</span> <span class="n">ResultBase</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ccflow.utils.hydra</span><span class="w"> </span><span class="kn">import</span> <span class="n">cfg_explain_cli</span><span class="p">,</span> <span class="n">cfg_run</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">lerna</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span> <span class="k">as</span> <span class="n">hydra_main</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">omegaconf</span><span class="w"> </span><span class="kn">import</span> <span class="n">OmegaConf</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Argument</span><span class="p">,</span> <span class="n">Option</span><span class="p">,</span> <span class="n">Typer</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">._config_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span> <span class="k">as</span> <span class="n">hydra_main</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">Configuration</span><span class="p">,</span> <span class="n">Executor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.config.hydra</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_config</span>
 
@@ -751,7 +751,7 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="hydra">
 <a class="viewcode-back" href="../../docs/src/_build/nbprint.cli.hydra.html#nbprint.cli.hydra">[docs]</a>
-<span class="nd">@hydra_main</span><span class="p">(</span><span class="n">config_path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"config"</span> <span class="o">/</span> <span class="s2">"hydra"</span><span class="p">),</span> <span class="n">config_name</span><span class="o">=</span><span class="s2">"nbprint/base"</span><span class="p">)</span>
+<span class="nd">@hydra_main</span><span class="p">(</span><span class="n">config_path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"config"</span> <span class="o">/</span> <span class="s2">"hydra"</span><span class="p">),</span> <span class="n">config_name</span><span class="o">=</span><span class="s2">"nbprint"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">hydra</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ResultBase</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">cfg_run</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span></div>
 
@@ -760,7 +760,7 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="hydra_explain">
 <a class="viewcode-back" href="../../docs/src/_build/nbprint.cli.hydra_explain.html#nbprint.cli.hydra_explain">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">hydra_explain</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">cfg_explain_cli</span><span class="p">(</span><span class="n">config_path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"config"</span> <span class="o">/</span> <span class="s2">"hydra"</span><span class="p">),</span> <span class="n">config_name</span><span class="o">=</span><span class="s2">"nbprint/base"</span><span class="p">,</span> <span class="n">hydra_main</span><span class="o">=</span><span class="n">hydra</span><span class="p">)</span></div>
+    <span class="n">cfg_explain_cli</span><span class="p">(</span><span class="n">config_path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"config"</span> <span class="o">/</span> <span class="s2">"hydra"</span><span class="p">),</span> <span class="n">config_name</span><span class="o">=</span><span class="s2">"nbprint"</span><span class="p">,</span> <span class="n">hydra_main</span><span class="o">=</span><span class="n">hydra</span><span class="p">)</span></div>
 
 
 
