@@ -43,7 +43,7 @@ def load_config(
     else:
         # Use base
         config_dir = str((Path(__file__).parent).absolute().resolve())
-        config_name = "base.yaml"
+        config_name = "nbprint/base.yaml"
         is_default = True
 
     with initialize_config_dir(config_dir=config_dir):
