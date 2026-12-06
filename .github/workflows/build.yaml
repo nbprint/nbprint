@@ -40,12 +40,12 @@ jobs:
           persist-credentials: false
   
       - name: Setup Python
-        uses: actions-ext/python/setup@c7ef9cbf13bc854a8d1422e9f8c6ee7a7ce1b911
+        uses: actions-ext/python/setup@d8fa97566b70553350d6745e8b0a62db2e3c9cae
         with:
           version: ${{ matrix.python-version }}
 
       - name: Setup Node.js
-        uses: actions-ext/node/setup@8bcebee998923fcc26f5854b4fd05ea378b58262
+        uses: actions-ext/node/setup@fa3d2968f7a1d39cecd5d2062fe40c8ca5a0e6d5
         with:
           version: ${{ matrix.node-version }}
   
@@ -106,10 +106,10 @@ jobs:
         with:
           name: test-results-${{ matrix.os }}-${{ matrix.python-version }}-${{ matrix.node-version }}
           path: '**/junit.xml'
-        if: ${{ always() }}
-  
-      - name: Publish Unit Test Results
-        uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2.26.0
+        if: always()
+
+      - name: Publish test results
+        uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f  # v2.26.0
         with:
           files: '**/junit.xml'
         if: matrix.os == 'ubuntu-24.04'
@@ -165,13 +165,13 @@ jobs:
         if: matrix.os == 'ubuntu-24.04'
 
       - name: Test wheel
-        uses: actions-ext/python/test-wheel@c7ef9cbf13bc854a8d1422e9f8c6ee7a7ce1b911
+        uses: actions-ext/python/test-wheel@d8fa97566b70553350d6745e8b0a62db2e3c9cae
         with:
           module: nbprint
         if: matrix.os == 'ubuntu-24.04'
 
       - name: Test source distribution
-        uses: actions-ext/python/test-sdist@c7ef9cbf13bc854a8d1422e9f8c6ee7a7ce1b911
+        uses: actions-ext/python/test-sdist@d8fa97566b70553350d6745e8b0a62db2e3c9cae
         with:
           module: nbprint
         if: matrix.os == 'ubuntu-24.04'
