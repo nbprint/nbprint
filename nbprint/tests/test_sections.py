@@ -289,6 +289,19 @@ class TestContentMarshall:
         assert len(cm._frontmatter) == 1
         assert len(cm._middlematter) == 1
 
+    def test_coerce_content_list_fallback(self):
+        """_coerce_content_list resolves type_ dicts and falls back for others."""
+        from nbprint.config.core.config import Configuration
+
+        explicit = Configuration._coerce_content_list([{"type_": "nbprint.ContentMarkdown", "content": "a"}])
+        assert isinstance(explicit[0], ContentMarkdown)
+
+        targeted = Configuration._coerce_content_list([{"_target_": "nbprint.ContentMarkdown", "content": "b"}])
+        assert len(targeted) == 1
+
+        plain = Configuration._coerce_content_list([{"content": "c"}])
+        assert len(plain) == 1
+
 
 class TestPageGlobal:
     def test_defaults(self):

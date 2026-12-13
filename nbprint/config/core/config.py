@@ -4,7 +4,7 @@ from pprint import pprint
 from sys import version_info
 from typing import Optional, Type, Union
 
-from ccflow import CallableModel, Flow
+from ccflow import CallableModel, Flow, PyObjectPath
 from nbformat import NotebookNode, read as nb_read
 from nbformat.v4 import new_notebook
 from pkn import getSimpleLogger
@@ -165,7 +165,11 @@ class Configuration(CallableModel, BaseModel):
             if isinstance(element, str):
                 v[i] = Content(type_=element)
             elif isinstance(element, dict):
-                v[i] = BaseModel._to_type(element)
+                type_ = element.get("type_")
+                if type_ and "_target_" not in element:
+                    v[i] = PyObjectPath(type_).object(**element)
+                else:
+                    v[i] = BaseModel._to_type(element)
             elif isinstance(element, list):
                 v[i] = Configuration._coerce_content_list(element)
         return v
