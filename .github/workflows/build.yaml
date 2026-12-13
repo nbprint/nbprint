@@ -40,13 +40,14 @@ jobs:
           persist-credentials: false
   
       - name: Setup Python
-        uses: actions-ext/python/setup@d8fa97566b70553350d6745e8b0a62db2e3c9cae
+        uses: actions-ext/python/setup@fb98dab1f2c7df3a66fa52c2bdf5525ec28b2c4e
         with:
           version: ${{ matrix.python-version }}
 
       - name: Setup Node.js
-        uses: actions-ext/node/setup@fa3d2968f7a1d39cecd5d2062fe40c8ca5a0e6d5
+        uses: actions-ext/node/setup@a5bad9410656f6e9bc4f506269d33e827d0e8b58
         with:
+<<<<<<< before updating
           version: ${{ matrix.node-version }}
   
       - name: Install pandoc via brew
@@ -57,6 +58,10 @@ jobs:
         run: sudo apt install pandoc
         if: ${{ matrix.os == 'ubuntu-24.04' }}
   
+=======
+          version: 24.x
+
+>>>>>>> after updating
       - name: Install dependencies
         run: make develop
   
@@ -165,13 +170,13 @@ jobs:
         if: matrix.os == 'ubuntu-24.04'
 
       - name: Test wheel
-        uses: actions-ext/python/test-wheel@d8fa97566b70553350d6745e8b0a62db2e3c9cae
+        uses: actions-ext/python/test-wheel@fb98dab1f2c7df3a66fa52c2bdf5525ec28b2c4e
         with:
           module: nbprint
         if: matrix.os == 'ubuntu-24.04'
 
       - name: Test source distribution
-        uses: actions-ext/python/test-sdist@d8fa97566b70553350d6745e8b0a62db2e3c9cae
+        uses: actions-ext/python/test-sdist@fb98dab1f2c7df3a66fa52c2bdf5525ec28b2c4e
         with:
           module: nbprint
         if: matrix.os == 'ubuntu-24.04'
