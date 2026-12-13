@@ -80,7 +80,7 @@ class NBPrintWebPDFExporter(PaginationWaitMixin, WebPDFExporter):
     def _unmarked_render_timeout(self) -> int:
         return self.page_render_timeout
 
-    def run_playwright(self, html):
+    def run_playwright(self, html, _postprocess=None):
         """Run playwright.
 
         Vendored from ``WebPDFExporter.run_playwright``; the only difference is
@@ -165,4 +165,6 @@ class NBPrintWebPDFExporter(PaginationWaitMixin, WebPDFExporter):
         finally:
             # Ensure the file is deleted even if playwright raises an exception
             os.unlink(temp_file.name)
+        if _postprocess:
+            pdf_data = _postprocess(pdf_data)
         return pdf_data
