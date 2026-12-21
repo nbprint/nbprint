@@ -849,6 +849,12 @@ class TestPageGlobalPerSectionCSS:
         assert "counter-reset: page 1;" in pg.css
         assert "@page middlematter" in pg.css
 
+    def test_untyped_dict_becomes_page(self):
+        """A per-section page given as a dict without _target_ validates to a Page."""
+        pg = PageGlobal(pages={"frontmatter": {"counter_reset": True}})
+        assert type(pg.pages["frontmatter"]) is Page
+        assert pg.pages["frontmatter"].counter_reset is True
+
     def test_render_counter_style(self):
         """Per-section page with counter_style generates CSS counter style rule."""
         pg = PageGlobal(pages={"frontmatter": Page(counter_style="lower-roman")})

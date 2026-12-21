@@ -447,7 +447,7 @@ class PageGlobal(Page):
                 if isinstance(element, str):
                     v[k] = Page(type_=element)
                 elif isinstance(element, dict):
-                    v[k] = BaseModel._to_type(element)
+                    v[k] = BaseModel._to_type(element, Page)
                 elif element is None:
                     v[k] = Page()
         return v
