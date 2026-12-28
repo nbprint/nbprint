@@ -22,7 +22,10 @@ permissions:
 
 jobs:
   build:
-<<<<<<< before updating
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
     runs-on: ${{ matrix.os }}
 
     strategy:
@@ -30,13 +33,6 @@ jobs:
         os: [ubuntu-24.04, macos-26]
         python-version: ["3.11"]
         node-version: [22.x]
-=======
-    permissions:
-      contents: read
-      checks: write
-      pull-requests: write
-    runs-on: ubuntu-24.04
->>>>>>> after updating
 
     steps:
       - name: Checkout
