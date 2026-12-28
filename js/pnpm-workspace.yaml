@@ -3,5 +3,11 @@ allowBuilds:
   es5-ext: true
   esbuild: true
 
+<<<<<<< before updating
 patchedDependencies:
   pagedjs@0.4.3: patches/pagedjs@0.4.3.patch
+=======
+overrides:
+  cross-spawn@6: "^6.0.10"
+  shell-quote@1: "^1.11.0"
+>>>>>>> after updating
