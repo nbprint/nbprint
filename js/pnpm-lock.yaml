@@ -4,6 +4,10 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  cross-spawn@6: ^6.0.10
+  shell-quote@1: ^1.11.0
+
 patchedDependencies:
   pagedjs@0.4.3: a9299f1b66a49bd9633d7948a3b69514461d7a68b6ee818c3f0cd8d002cd4a1a
 
