@@ -86,7 +86,7 @@ develop = [
     "matplotlib",
     "nbprint-example-plugin",
     "pandas",
-    "perspective-python>=3,<6",
+    "perspective-python>=5.14,<6",
     "plotly",
     "pyarrow",
     "seaborn",
